@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5b4df4" />
+  <meta name="description" content="여러 이미지를 용지 크기에 맞춰 자동 균등 배치하고, 통일된 프레임으로 꾸며 바로 인쇄하거나 PDF로 저장하는 무료 이미지 시트 편집기 FramePrint." />
+  <meta property="og:title" content="FramePrint — 사진을 예쁘게 한 장에 쏙" />
+  <meta property="og:description" content="다중 이미지 선택, 용지별 자동 배열, 통일 프레임, 바로 인쇄/PDF 저장." />
+  <meta property="og:type" content="website" />
+  <title>FramePrint — 다중 이미지 배치 & 프레임 인쇄</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header no-print">
+    <a class="brand" href="#top" aria-label="FramePrint 홈">
+      <img src="./assets/logo.svg" alt="" width="42" height="42" />
+      <span>FramePrint</span>
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a href="#editor">편집하기</a>
+      <a href="#howto">사용법</a>
+      <a href="#themes">프레임</a>
+      <a href="#about">소개</a>
+    </nav>
+    <a class="header-cta" href="#editor">바로 만들기</a>
+  </header>
+
+  <main id="top">
+    <section class="hero no-print">
+      <div class="hero-copy">
+        <p class="hero-mini">사진 정리부터 인쇄까지, 브라우저에서 한 번에</p>
+        <h1>사진을 예쁘게<br /><span>한 장에 쏙 담아내요.</span></h1>
+        <p class="hero-desc">여러 이미지를 한 번에 선택하면 용지 크기와 원하는 개수에 맞춰 자동으로 등분 배치합니다. 같은 프레임을 전체 사진에 적용하고, 결과를 바로 인쇄하거나 PDF로 저장할 수 있어요.</p>
+        <div class="hero-actions">
+          <a href="#editor" class="button primary">이미지 배치 시작</a>
+          <a href="#howto" class="button ghost">사용법 보기</a>
+        </div>
+        <div class="trust-row" aria-label="주요 특징">
+          <span>✓ 서버 업로드 없음</span><span>✓ 무료 사용</span><span>✓ GitHub Pages 호환</span>
+        </div>
+      </div>
+      <div class="hero-sheet" aria-hidden="true">
+        <div class="mini-photo theme-floral"><div class="sample-art art-1"></div></div>
+        <div class="mini-photo theme-floral"><div class="sample-art art-2"></div></div>
+        <div class="mini-photo theme-floral"><div class="sample-art art-3"></div></div>
+        <div class="mini-photo theme-floral"><div class="sample-art art-4"></div></div>
+      </div>
+    </section>
+
+    <section id="editor" class="editor-section no-print">
+      <div class="section-head">
+        <div>
+          <h2>인쇄 시트 편집기</h2>
+          <p>이미지를 넣고, 용지와 배치 수를 고른 뒤, 프레임을 적용하세요.</p>
+        </div>
+        <button id="resetBtn" class="icon-button" type="button"><img src="./assets/icons/reset.svg" alt="" />초기화</button>
+      </div>
+
+      <div class="editor-layout">
+        <aside class="control-panel" aria-label="인쇄 시트 설정">
+          <div class="control-block">
+            <label class="control-label"><img src="./assets/icons/upload.svg" alt="" />이미지 선택</label>
+            <label id="dropZone" class="drop-zone" for="imageInput">
+              <img src="./assets/icons/upload.svg" alt="" />
+              <strong>여기에 끌어놓거나 클릭</strong>
+              <span>JPG, PNG, WebP · 여러 장 선택 가능</span>
+              <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
+            </label>
+            <div id="thumbList" class="thumb-list" aria-live="polite"></div>
+          </div>
+
+          <div class="control-grid">
+            <label>
+              <span class="control-label"><img src="./assets/icons/paper.svg" alt="" />용지</span>
+              <select id="paperSelect">
+                <option value="A4">A4 · 210 × 297 mm</option>
+                <option value="A5">A5 · 148 × 210 mm</option>
+                <option value="A3">A3 · 297 × 420 mm</option>
+                <option value="LETTER">Letter · 216 × 279 mm</option>
+                <option value="4X6">인화지 4×6 · 102 × 152 mm</option>
+              </select>
+            </label>
+            <label>
+              <span class="control-label">방향</span>
+              <select id="orientationSelect">
+                <option value="portrait">세로</option>
+                <option value="landscape">가로</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label"><img src="./assets/icons/grid.svg" alt="" />한 장에 몇 개?</span>
+            <div id="countButtons" class="count-buttons" role="group" aria-label="페이지당 이미지 개수">
+              <button type="button" data-count="1">1</button>
+              <button type="button" data-count="2">2</button>
+              <button type="button" data-count="4" class="active">4</button>
+              <button type="button" data-count="6">6</button>
+              <button type="button" data-count="8">8</button>
+              <button type="button" data-count="9">9</button>
+              <button type="button" data-count="12">12</button>
+              <button type="button" data-count="16">16</button>
+            </div>
+          </div>
+
+          <div class="control-block" id="themes">
+            <span class="control-label"><img src="./assets/icons/frame.svg" alt="" />프레임 테마</span>
+            <div id="themeGrid" class="theme-grid">
+              <button type="button" data-theme="clean" class="theme-option active"><span class="theme-swatch clean"></span><b>미니멀</b></button>
+              <button type="button" data-theme="pink"><span class="theme-swatch pink"></span><b>핑크 체크</b></button>
+              <button type="button" data-theme="blue"><span class="theme-swatch blue"></span><b>블루 리본</b></button>
+              <button type="button" data-theme="floral"><span class="theme-swatch floral"></span><b>플라워</b></button>
+              <button type="button" data-theme="woodland"><span class="theme-swatch woodland"></span><b>포레스트</b></button>
+              <button type="button" data-theme="galaxy"><span class="theme-swatch galaxy"></span><b>갤럭시</b></button>
+            </div>
+          </div>
+
+          <div class="control-grid">
+            <label>
+              <span class="control-label">프레임 여백</span>
+              <input id="frameSize" type="range" min="0" max="18" value="9" />
+            </label>
+            <label>
+              <span class="control-label">사진 모양</span>
+              <select id="fitSelect">
+                <option value="cover">채우기</option>
+                <option value="contain">전체 보이기</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="control-block custom-frame-block">
+            <span class="control-label">내 프레임 이미지</span>
+            <p>투명한 중앙이 있는 PNG/WebP를 올리면 모든 사진 위에 동일하게 덮어씁니다.</p>
+            <div class="inline-actions">
+              <label for="frameInput" class="small-button">프레임 파일 선택</label>
+              <button id="removeFrameBtn" class="small-button secondary" type="button">제거</button>
+            </div>
+            <input id="frameInput" type="file" accept="image/png,image/webp" hidden />
+            <div id="frameFileName" class="file-name">선택된 사용자 프레임 없음</div>
+          </div>
+
+          <div class="control-block">
+            <label class="toggle-row"><input id="gapToggle" type="checkbox" checked /><span>사진 사이 간격 넣기</span></label>
+            <label class="toggle-row"><input id="pagePaddingToggle" type="checkbox" checked /><span>용지 바깥 여백 넣기</span></label>
+          </div>
+
+          <button id="printBtn" type="button" class="print-button"><img src="./assets/icons/print.svg" alt="" />인쇄 / PDF 저장</button>
+          <p class="micro-copy">인쇄 창에서 “PDF로 저장”을 선택하면 파일로 보관할 수 있습니다.</p>
+        </aside>
+
+        <section class="preview-panel" aria-label="인쇄 미리보기">
+          <div class="preview-toolbar">
+            <div><strong id="previewTitle">A4 · 4장 배치</strong><span id="pageSummary">이미지를 추가하면 미리보기가 생성됩니다.</span></div>
+            <span class="privacy-badge">내 브라우저에서만 처리</span>
+          </div>
+          <div id="previewStage" class="preview-stage">
+            <div class="empty-state">
+              <img src="./assets/logo.svg" alt="" />
+              <h3>이미지를 추가해 주세요</h3>
+              <p>선택한 사진이 용지 비율에 맞춰 자동으로 정렬됩니다.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="howto" class="how-section no-print">
+      <div class="section-head centered"><div><h2>4단계면 끝나요</h2><p>별도 설치나 회원가입 없이 바로 사용할 수 있습니다.</p></div></div>
+      <div class="steps">
+        <article><span>1</span><img src="./assets/icons/upload.svg" alt="" /><h3>이미지 여러 장 선택</h3><p>파일 선택 또는 드래그 앤 드롭으로 사진을 한 번에 넣습니다.</p></article>
+        <article><span>2</span><img src="./assets/icons/paper.svg" alt="" /><h3>용지와 개수 지정</h3><p>A4, A5, A3, Letter, 4×6 중 선택하고 페이지당 개수를 정합니다.</p></article>
+        <article><span>3</span><img src="./assets/icons/frame.svg" alt="" /><h3>프레임 꾸미기</h3><p>기본 테마를 고르거나 내가 만든 투명 프레임 이미지를 씌웁니다.</p></article>
+        <article><span>4</span><img src="./assets/icons/print.svg" alt="" /><h3>인쇄 또는 PDF 저장</h3><p>미리보기 확인 후 브라우저 인쇄 창에서 출력 또는 PDF 저장을 선택합니다.</p></article>
+      </div>
+    </section>
+
+    <section id="about" class="info-section no-print">
+      <div class="info-card">
+        <h2>이런 용도로 쓰기 좋아요</h2>
+        <ul>
+          <li>아이 사진이나 학습 자료를 한 장에 정리할 때</li>
+          <li>여행 사진·다이어리용 미니 포토를 만들 때</li>
+          <li>행사 사진이나 라벨 이미지를 동일 규격으로 여러 개 출력할 때</li>
+          <li>스티커·포토카드·소형 인쇄물의 초안을 빠르게 만들 때</li>
+        </ul>
+      </div>
+      <div class="info-card accent">
+        <h2>개인정보를 덜 걱정하도록</h2>
+        <p>선택한 이미지는 웹 서버로 업로드하지 않습니다. 브라우저 메모리에서만 미리보기를 만들고, 새로고침하면 사라집니다.</p>
+        <p class="note">※ 실제 배포 시 외부 분석 스크립트를 추가한다면 개인정보 처리방침을 별도로 준비하세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="brand"><img src="./assets/logo.svg" alt="" width="36" height="36" /><span>FramePrint</span></div>
+    <p>예쁜 사진, 한 장으로 더 편하게.</p>
+    <p class="footer-small">Static web app · GitHub Pages ready</p>
+  </footer>
+
+  <div id="printRoot" class="print-root" aria-hidden="true"></div>
+  <script defer src="./app.js"></script>
+</body>
+</html>

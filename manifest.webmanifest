@@ -1,0 +1,10 @@
+{
+  "name": "FramePrint",
+  "short_name": "FramePrint",
+  "description": "다중 이미지 자동 배치 및 프레임 인쇄 도구",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#5b4df4",
+  "icons": []
+}
