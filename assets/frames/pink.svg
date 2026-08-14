@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-<defs><pattern id="c" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#ffdbea"/><rect width="40" height="40" fill="#fff5f8"/><rect x="40" y="40" width="40" height="40" fill="#fff5f8"/></pattern></defs>
-<path fill="url(#c)" fill-rule="evenodd" d="M0 0h1000v1000H0z M95 95v810h810V95z"/>
-<rect x="18" y="18" width="964" height="964" rx="70" fill="none" stroke="#ff79aa" stroke-width="22"/>
-<g fill="#ff6fa2" stroke="#fff" stroke-width="10"><path d="M120 88c-42-38-82 4-52 38l52 48 52-48c30-34-10-76-52-38z"/><path d="M880 912c-42-38-82 4-52 38l52 48 52-48c30-34-10-76-52-38z"/></g>
-<g fill="#ff8db5" stroke="#fff" stroke-width="10"><ellipse cx="835" cy="105" rx="55" ry="34" transform="rotate(-25 835 105)"/><ellipse cx="905" cy="145" rx="55" ry="34" transform="rotate(25 905 145)"/><circle cx="870" cy="125" r="20"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none" role="img" aria-label="핑크 체크 프레임">
+  <rect x="20" y="20" width="960" height="660" rx="44" fill="none" stroke="#fff5fa" stroke-width="40"/>
+  <rect x="28" y="28" width="944" height="644" rx="38" fill="none" stroke="#ff8eb9" stroke-width="18"/>
+  <rect x="58" y="58" width="884" height="584" rx="30" fill="none" stroke="#ffd9e7" stroke-width="8" stroke-dasharray="0"/>
+  <g fill="#ffd9e7" opacity=".9"><rect x="0" y="0" width="55" height="55"/><rect x="55" y="645" width="55" height="55"/><rect x="110" y="0" width="55" height="55"/><rect x="165" y="645" width="55" height="55"/><rect x="220" y="0" width="55" height="55"/><rect x="275" y="645" width="55" height="55"/><rect x="330" y="0" width="55" height="55"/><rect x="385" y="645" width="55" height="55"/><rect x="440" y="0" width="55" height="55"/><rect x="495" y="645" width="55" height="55"/><rect x="550" y="0" width="55" height="55"/><rect x="605" y="645" width="55" height="55"/><rect x="660" y="0" width="55" height="55"/><rect x="715" y="645" width="55" height="55"/><rect x="770" y="0" width="55" height="55"/><rect x="825" y="645" width="55" height="55"/><rect x="880" y="0" width="55" height="55"/><rect x="935" y="645" width="55" height="55"/></g>
 </svg>

@@ -108,14 +108,8 @@
 
           <div class="control-block" id="themes">
             <span class="control-label"><img src="./assets/icons/frame.svg" alt="" />프레임 테마</span>
-            <div id="themeGrid" class="theme-grid">
-              <button type="button" data-theme="clean" class="theme-option active"><span class="theme-swatch clean"></span><b>미니멀</b></button>
-              <button type="button" data-theme="pink"><span class="theme-swatch pink"></span><b>핑크 체크</b></button>
-              <button type="button" data-theme="blue"><span class="theme-swatch blue"></span><b>블루 리본</b></button>
-              <button type="button" data-theme="floral"><span class="theme-swatch floral"></span><b>플라워</b></button>
-              <button type="button" data-theme="woodland"><span class="theme-swatch woodland"></span><b>포레스트</b></button>
-              <button type="button" data-theme="galaxy"><span class="theme-swatch galaxy"></span><b>갤럭시</b></button>
-            </div>
+            <div class="theme-meta"><span>기본 프레임 <strong id="themeCount">25개</strong></span><span>스크롤해서 더 보기</span></div>
+            <div id="themeGrid" class="theme-grid" aria-label="프레임 테마 선택"></div>
           </div>
 
           <div class="control-grid">
@@ -173,7 +167,7 @@
       <div class="steps">
         <article><span>1</span><img src="./assets/icons/upload.svg" alt="" /><h3>이미지 여러 장 선택</h3><p>파일 선택 또는 드래그 앤 드롭으로 사진을 한 번에 넣습니다.</p></article>
         <article><span>2</span><img src="./assets/icons/paper.svg" alt="" /><h3>용지와 개수 지정</h3><p>A4, A5, A3, Letter, 4×6 중 선택하고 페이지당 개수를 정합니다.</p></article>
-        <article><span>3</span><img src="./assets/icons/frame.svg" alt="" /><h3>프레임 꾸미기</h3><p>기본 테마를 고르거나 내가 만든 투명 프레임 이미지를 씌웁니다.</p></article>
+        <article><span>3</span><img src="./assets/icons/frame.svg" alt="" /><h3>프레임 꾸미기</h3><p>25개의 기본 테마를 스크롤해 고르거나 내가 만든 투명 프레임 이미지를 씌웁니다.</p></article>
         <article><span>4</span><img src="./assets/icons/print.svg" alt="" /><h3>인쇄 또는 PDF 저장</h3><p>미리보기 확인 후 브라우저 인쇄 창에서 출력 또는 PDF 저장을 선택합니다.</p></article>
       </div>
     </section>
@@ -201,6 +195,70 @@
     <p>예쁜 사진, 한 장으로 더 편하게.</p>
     <p class="footer-small">Static web app · GitHub Pages ready</p>
   </footer>
+
+  <div id="imageEditorModal" class="image-editor-modal no-print" hidden>
+    <div class="editor-backdrop" data-editor-close></div>
+    <section class="image-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="imageEditorTitle">
+      <header class="image-editor-head">
+        <div>
+          <span>개별 이미지 편집</span>
+          <h2 id="imageEditorTitle">사진 조정</h2>
+          <p id="imageEditorName"></p>
+        </div>
+        <button id="editorCloseBtn" class="editor-close" type="button" aria-label="편집창 닫기">×</button>
+      </header>
+      <div class="image-editor-body">
+        <div class="editor-canvas-wrap">
+          <div id="editorCanvas" class="editor-canvas" title="사진을 드래그해 위치를 옮길 수 있습니다">
+            <div class="editor-photo-viewport"><img id="editorPhoto" alt="편집 중인 이미지" draggable="false" /></div>
+            <span class="drag-hint">드래그해서 위치 이동</span>
+          </div>
+        </div>
+        <div class="editor-tools">
+          <div class="tool-section">
+            <span class="tool-title">사진 방향</span>
+            <div id="photoOrientationButtons" class="segment-control">
+              <button type="button" data-photo-orientation="auto">자동</button>
+              <button type="button" data-photo-orientation="portrait">세로</button>
+              <button type="button" data-photo-orientation="landscape">가로</button>
+            </div>
+          </div>
+          <div class="tool-section">
+            <span class="tool-title">회전 · 반전</span>
+            <div class="tool-button-grid">
+              <button id="rotateLeftBtn" type="button">↶ 왼쪽 90°</button>
+              <button id="rotateRightBtn" type="button">↷ 오른쪽 90°</button>
+              <button id="flipXBtn" type="button">↔ 좌우 반전</button>
+              <button id="flipYBtn" type="button">↕ 상하 반전</button>
+            </div>
+          </div>
+          <div class="tool-section">
+            <span class="tool-title">사진 맞춤</span>
+            <div id="photoFitButtons" class="segment-control">
+              <button type="button" data-photo-fit="cover">영역 채우기</button>
+              <button type="button" data-photo-fit="contain">전체 보이기</button>
+            </div>
+          </div>
+          <label class="tool-slider">
+            <span><b>확대</b><output id="zoomValue">100%</output></span>
+            <input id="zoomRange" type="range" min="50" max="300" step="1" value="100" />
+          </label>
+          <label class="tool-slider">
+            <span><b>가로 위치</b><output id="positionXValue">0</output></span>
+            <input id="positionXRange" type="range" min="-100" max="100" step="1" value="0" />
+          </label>
+          <label class="tool-slider">
+            <span><b>세로 위치</b><output id="positionYValue">0</output></span>
+            <input id="positionYRange" type="range" min="-100" max="100" step="1" value="0" />
+          </label>
+          <div class="editor-tool-actions">
+            <button id="resetImageEditBtn" class="small-button secondary" type="button">이 사진만 초기화</button>
+            <button id="applyImageEditBtn" class="small-button editor-done" type="button">편집 완료</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <div id="printRoot" class="print-root" aria-hidden="true"></div>
   <script defer src="./app.js"></script>
