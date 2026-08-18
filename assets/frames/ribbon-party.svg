@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none" role="img" aria-label="리본 파티 프레임">
+  <rect x="20" y="20" width="960" height="660" rx="44" fill="none" stroke="#fff7fb" stroke-width="42"/>
+  <rect x="28" y="28" width="944" height="644" rx="38" fill="none" stroke="#ee78a8" stroke-width="16"/>
+  <rect x="58" y="58" width="884" height="584" rx="30" fill="none" stroke="#f5bfd5" stroke-width="7"/>
+  <g fill="none" stroke="#ee78a8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M65 95 q35 -50 75 0 q-38 20 -75 0z M140 95 q35 -50 75 0 q-38 20 -75 0z M140 95 l-22 70 M140 95 l28 70"/><path d="M785 605 q35 50 75 0 q-38 -20 -75 0z M860 605 q35 50 75 0 q-38 -20 -75 0z M860 605 l-22 -70 M860 605 l28 -70"/></g>
+</svg>

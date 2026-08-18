@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none" role="img" aria-label="스크랩북 프레임">
+  <rect x="20" y="20" width="960" height="660" rx="44" fill="none" stroke="#fff9e8" stroke-width="42"/>
+  <rect x="28" y="28" width="944" height="644" rx="38" fill="none" stroke="#d9a15b" stroke-width="16"/>
+  <rect x="58" y="58" width="884" height="584" rx="30" fill="none" stroke="#f4d59d" stroke-width="7"/>
+  <g opacity=".95"><path d="M70 28 l120 0 -16 58 -120 0z" fill="#f6cf73" transform="rotate(-3 120 55)"/><path d="M810 620 l120 0 -10 52 -120 0z" fill="#bfe2ff" transform="rotate(4 870 645)"/><path d="M48 575 l75 -22 20 68 -75 22z" fill="#f6b9c9" transform="rotate(8 90 600)"/></g>
+</svg>

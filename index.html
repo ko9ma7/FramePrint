@@ -92,6 +92,17 @@
             </label>
           </div>
 
+          <div class="control-block layout-mode-block">
+            <label>
+              <span class="control-label"><img src="./assets/icons/grid.svg" alt="" />배열 방향</span>
+              <select id="layoutModeSelect">
+                <option value="smart">스마트 자동 · 사진 비율에 맞춤</option>
+                <option value="fixed">기본 균등 · 고정 그리드</option>
+              </select>
+            </label>
+            <p class="control-help">스마트 자동은 페이지마다 사진 비율을 보고 1×4, 2×2, 4×1처럼 가장 덜 잘리는 칸 방향을 고릅니다.</p>
+          </div>
+
           <div class="control-block">
             <span class="control-label"><img src="./assets/icons/grid.svg" alt="" />한 장에 몇 개?</span>
             <div id="countButtons" class="count-buttons" role="group" aria-label="페이지당 이미지 개수">
@@ -202,19 +213,38 @@
       <header class="image-editor-head">
         <div>
           <span>개별 이미지 편집</span>
-          <h2 id="imageEditorTitle">사진 조정</h2>
+          <h2 id="imageEditorTitle">사진 편집</h2>
           <p id="imageEditorName"></p>
         </div>
-        <button id="editorCloseBtn" class="editor-close" type="button" aria-label="편집창 닫기">×</button>
+        <div class="editor-head-meta">
+          <span id="editorCropInfo" class="crop-info-badge">인쇄 칸 계산 중</span>
+          <button id="editorCloseBtn" class="editor-close" type="button" aria-label="편집창 닫기">×</button>
+        </div>
       </header>
       <div class="image-editor-body">
         <div class="editor-canvas-wrap">
-          <div id="editorCanvas" class="editor-canvas" title="사진을 드래그해 위치를 옮길 수 있습니다">
-            <div class="editor-photo-viewport"><img id="editorPhoto" alt="편집 중인 이미지" draggable="false" /></div>
-            <span class="drag-hint">드래그해서 위치 이동</span>
+          <div class="editor-canvas-column">
+            <div class="editor-crop-note">
+              <strong id="editorCropLabel">실제 인쇄 영역</strong>
+              <span id="editorCropDetail">용지와 배치 수에 따라 자동으로 바뀝니다.</span>
+            </div>
+            <div id="editorCanvas" class="editor-canvas" title="사진을 드래그해 위치를 옮길 수 있습니다">
+              <div class="editor-photo-viewport"><img id="editorPhoto" alt="편집 중인 이미지" draggable="false" /></div>
+              <div id="editorStickerLayer" class="editor-sticker-layer" aria-label="스티커 레이어"></div>
+              <div id="editorGuides" class="editor-guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <span class="drag-hint">사진은 빈 영역을 드래그 · 스티커는 직접 드래그</span>
+            </div>
+            <div class="editor-underbar">
+              <label class="toggle-row compact-toggle"><input id="guideToggle" type="checkbox" /><span>3분할 가이드</span></label>
+              <button id="centerImageBtn" class="small-button secondary" type="button">사진 가운데 맞춤</button>
+            </div>
           </div>
         </div>
         <div class="editor-tools">
+          <div class="editor-layout-info">
+            <b>현재 인쇄 칸과 동일한 비율로 편집 중</b>
+            <span id="editorLayoutExplain">레이아웃 계산 중</span>
+          </div>
           <div class="tool-section">
             <span class="tool-title">사진 방향</span>
             <div id="photoOrientationButtons" class="segment-control">
@@ -222,6 +252,7 @@
               <button type="button" data-photo-orientation="portrait">세로</button>
               <button type="button" data-photo-orientation="landscape">가로</button>
             </div>
+            <p class="tool-help">자동은 원본 방향을 유지합니다. 편집 사각형은 실제 인쇄 칸 비율을 그대로 사용합니다.</p>
           </div>
           <div class="tool-section">
             <span class="tool-title">회전 · 반전</span>
@@ -234,7 +265,7 @@
           </div>
           <div class="tool-section">
             <span class="tool-title">사진 맞춤</span>
-            <div id="photoFitButtons" class="segment-control">
+            <div id="photoFitButtons" class="segment-control two">
               <button type="button" data-photo-fit="cover">영역 채우기</button>
               <button type="button" data-photo-fit="contain">전체 보이기</button>
             </div>
@@ -251,6 +282,36 @@
             <span><b>세로 위치</b><output id="positionYValue">0</output></span>
             <input id="positionYRange" type="range" min="-100" max="100" step="1" value="0" />
           </label>
+
+          <div class="tool-section sticker-tool-section">
+            <div class="tool-title-row"><span class="tool-title">SVG 스티커 · 장식</span><span>원본 디자인 24종</span></div>
+            <div id="stickerGrid" class="sticker-grid" aria-label="스티커 선택"></div>
+            <div class="sticker-source-actions">
+              <label for="stickerInput" class="small-button">내 SVG/PNG 가져오기</label>
+              <a class="small-button secondary" href="https://koboyo.com/icons" target="_blank" rel="noopener noreferrer">Koboyo에서 찾기 ↗</a>
+            </div>
+            <input id="stickerInput" type="file" accept="image/svg+xml,image/png,image/webp" hidden />
+            <p class="tool-help">Koboyo는 이용 조건상 선택형 아이콘 라이브러리를 앱에 재배포하지 않고, 직접 내려받은 SVG를 이곳에서 가져오는 방식으로 지원합니다.</p>
+          </div>
+
+          <div id="stickerAdjustPanel" class="sticker-adjust-panel" hidden>
+            <div class="tool-title-row"><span class="tool-title">선택한 스티커 조정</span><button id="deleteStickerBtn" type="button">삭제</button></div>
+            <label class="tool-slider">
+              <span><b>크기</b><output id="stickerScaleValue">100%</output></span>
+              <input id="stickerScaleRange" type="range" min="25" max="300" value="100" />
+            </label>
+            <label class="tool-slider">
+              <span><b>회전</b><output id="stickerRotationValue">0°</output></span>
+              <input id="stickerRotationRange" type="range" min="-180" max="180" value="0" />
+            </label>
+            <div class="sticker-nudge-grid">
+              <button type="button" data-sticker-nudge="0,-2">↑</button>
+              <button type="button" data-sticker-nudge="-2,0">←</button>
+              <button type="button" data-sticker-nudge="2,0">→</button>
+              <button type="button" data-sticker-nudge="0,2">↓</button>
+            </div>
+          </div>
+
           <div class="editor-tool-actions">
             <button id="resetImageEditBtn" class="small-button secondary" type="button">이 사진만 초기화</button>
             <button id="applyImageEditBtn" class="small-button editor-done" type="button">편집 완료</button>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" preserveAspectRatio="none" role="img" aria-label="네온 나이트 프레임">
+  <rect x="20" y="20" width="960" height="660" rx="44" fill="none" stroke="#111733" stroke-width="42"/>
+  <rect x="28" y="28" width="944" height="644" rx="38" fill="none" stroke="#ff55d8" stroke-width="16"/>
+  <rect x="58" y="58" width="884" height="584" rx="30" fill="none" stroke="#59d8ff" stroke-width="7"/>
+  <defs><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="35" y="35" width="930" height="630" rx="38" fill="none" stroke="#59d8ff" stroke-width="12" filter="url(#glow)"/><path d="M65 115 q65 -75 130 0" fill="none" stroke="#ff55d8" stroke-width="12" filter="url(#glow)"/><path d="M805 585 q65 75 130 0" fill="none" stroke="#ffd85b" stroke-width="12" filter="url(#glow)"/>
+</svg>
